@@ -29,3 +29,9 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "maintain_start_time" {
+  description = "Maintenance window start (UTC HH:mmZ)"
+  type        = string
+  default     = "02:00Z"
+}
