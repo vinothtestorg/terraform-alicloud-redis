@@ -1,0 +1,20 @@
+# Curated claim overlay — Governance-owned. Only fields listed here are BU-settable.
+# Everything else in variables.tf is platform-internal (injected by templates / environments.yaml).
+module: redis
+claim_version: v1
+exposed:
+  name:
+    required: true
+    type: string
+    pattern: "^[a-z][a-z0-9-]{2,30}$"
+    description: "Logical name; env suffix appended automatically"
+  size:
+    required: true
+    type: string
+    enum: [small, medium, large]
+    virtual: true # not a module var; resolved via sizing map -> instance_class
+  engine_version:
+    required: false
+    type: string
+    default: "7.0"
+    description: "Redis engine version"
