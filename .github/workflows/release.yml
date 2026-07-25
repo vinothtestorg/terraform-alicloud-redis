@@ -27,6 +27,13 @@ jobs:
       - name: Build + stage claim schema
         run: python scripts/build_claim_schema.py . catalog-repo/catalog/claim-schemas
 
+      # The catalog's own guard asserts index.json describes the schemas present, so
+      # a PR that adds a schema without rebuilding the index always fails review.
+      # Rebuild it here using the catalog's script, not a copy of its logic.
+      - name: Rebuild the catalog index
+        working-directory: catalog-repo
+        run: python scripts/build_index.py
+
       - name: Open catalog PR (Governance approves = the D4 gate)
         uses: peter-evans/create-pull-request@v6
         with:
